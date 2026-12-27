@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday! 🎂</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #a18cd1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    padding: 40px 25px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.16);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    animation: appear 1.5s ease;
+    z-index: 2;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+    margin-bottom: 15px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 25px #fff, 0 0 40px #ffeb3b; }
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.cake {
+    font-size: 90px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.message {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin: 20px auto;
+    max-width: 450px;
+}
+
+button {
+    background: linear-gradient(45deg, #ffdd59, #ff9f43);
+    color: #6b214a;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Floating balloons */
+
+.balloon {
+    position: fixed;
+    bottom: -150px;
+    font-size: 50px;
+    animation: floatUp 10s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.balloon:nth-child(1) { left: 5%; animation-delay: 0s; }
+.balloon:nth-child(2) { left: 85%; animation-delay: 3s; }
+.balloon:nth-child(3) { left: 20%; animation-delay: 5s; }
+.balloon:nth-child(4) { left: 75%; animation-delay: 7s; }
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(-10deg);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    100% {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 35px 18px;
+    }
+
+    .message {
+        font-size: 1rem;
+    }
+
+    .cake {
+        font-size: 75px;
+    }
+
+    button {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+
+<div class="container">
+
+    <h1>🎉 Happy Birthday! 🎉</h1>
+
+    <p class="subtitle">
+        ✨ Today is all about YOU! ✨
+    </p>
+
+    <div class="cake">🎂</div>
+
+    <h2>Dear Birthday Star! ❤️</h2>
+
+    <p class="message">
+        Wishing you a day filled with endless happiness,
+        beautiful surprises, laughter and unforgettable memories.
+        May all your dreams come true and may this new year
+        of your life bring you success, love and adventures.
+        <br><br>
+        Keep smiling, keep shining and never stop being amazing!
+        💖
+    </p>
+
+    <h2>🥳 Have an Amazing Birthday! 🥳</h2>
+
+    <button onclick="celebrate()">
+        🎊 Click for a Surprise!
+    </button>
+
+    <div class="footer">
+        Made with ❤️ just for you!
+    </div>
+
+</div>
+
+<script>
+
+// Continuous gentle confetti
+const defaults = {
+    spread: 360,
+    ticks: 60,
+    gravity: 0.8,
+    decay: 0.94,
+    startVelocity: 25,
+    colors: ['#ff0000', '#ffcc00', '#00ffcc',
+             '#ffffff', '#ff69b4', '#8a2be2']
+};
+
+function celebrate() {
+    confetti({
+        ...defaults,
+        particleCount: 150,
+        scalar: 1.2,
+        origin: { y: 0.6 }
+    });
+
+    setTimeout(() => {
+        confetti({
+            ...defaults,
+            particleCount: 100,
+            scalar: 0.9,
+            origin: { x: 0.2, y: 0.7 }
+        });
+    }, 250);
+
+    setTimeout(() => {
+        confetti({
+            ...defaults,
+            particleCount: 100,
+            scalar: 0.9,
+            origin: { x: 0.8, y: 0.7 }
+        });
+    }, 500);
+}
+
+// Initial birthday celebration
+window.addEventListener('load', () => {
+    setTimeout(celebrate, 500);
+});
+
+</script>
+
+</body>
+</html>
